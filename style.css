@@ -1,0 +1,260 @@
+/* Estilos inspirados na Netflix */
+
+/* Variáveis de tema */
+:root {
+    --bg-color: #000;
+    --text-color: #fff;
+    --profile-border-hover: #08218f;
+    --transition-duration: 0.3s;
+}
+
+[data-theme="light"] {
+    --bg-color: #f5f5f5;
+    --text-color: #000;
+    --profile-border-hover: #e50914;
+}
+
+body {
+    background-color: var(--bg-color); /* Define a cor de fundo do corpo usando variável */
+    color: var(--text-color); /* Define a cor do texto usando variável */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* Define a família de fontes, priorizando Helvetica Neue */
+    margin: 80px; /* Remove todas as margens externas */
+    padding: 0; /* Remove todo o preenchimento interno */
+    display: flex; /* Usa layout flexbox para o corpo */
+    flex-direction: column; /* Organiza os filhos em coluna */
+    align-items: center; /* Centraliza os itens horizontalmente */
+    justify-content: center; /* Centraliza os itens verticalmente */
+    min-height: 100vh; /* Define a altura mínima como 100% da altura da viewport */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Transição suave entre temas */
+}
+
+header {
+    text-align: center; /* Centraliza o texto no cabeçalho */
+    margin-bottom: 50px; /* Reduz a margem para ficar mais perto dos perfis */
+}
+
+h1 {
+    font-size: 1.8rem; /* Reduz o tamanho da fonte */
+    color: var(--text-color); /* Define a cor do texto usando variável */
+    margin: 0; /* Remove todas as margens */
+}
+
+.theme-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: transparent;
+    border: 2px solid var(--text-color);
+    color: var(--text-color);
+    font-size: 1.5rem;
+    padding: 8px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+}
+
+.theme-toggle:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    transform: scale(1.1);
+}
+
+main {
+    display: flex; /* Usa layout flexbox para o conteúdo principal */
+    justify-content: center; /* Centraliza os itens horizontalmente */
+    align-items: center; /* Centraliza os itens verticalmente */
+    flex-grow: 1; /* Permite que o main cresça para ocupar espaço disponível */
+}
+
+.profiles {
+    text-align: center; /* Centraliza o texto na seção de perfis */
+}
+
+.container {
+    display: flex; /* Usa layout flexbox para o contêiner */
+    gap: 20px; /* Define o espaço entre os itens como 20 pixels */
+    justify-content: center; /* Centraliza os itens horizontalmente */
+    flex-wrap: wrap; /* Permite que os itens quebrem para a próxima linha se necessário */
+}
+
+.inner-profiles-list {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: nowrap; /* Mantém os perfis em uma única linha */
+    overflow-x: auto; /* Habilita scroll horizontal em telas pequenas */
+    padding: 0;
+    margin: 0;
+    list-style: none; /* Remove os pontos da lista */
+}
+
+.outer-profiles-list {
+    padding: 0;
+    margin: 0;
+    list-style: none; /* Remove os pontos da lista */
+}
+
+.profile {
+    text-align: center; /* Centraliza o texto no perfil */
+    cursor: pointer; /* Muda o cursor para pointer ao passar o mouse */
+    transition: transform 0.3s ease; /* Adiciona transição suave para transformações */
+    flex: none; /* Impede ajuste automático de largura */
+}
+
+.profile:hover {
+    transform: scale(1.1); /* Aumenta o tamanho do perfil em 10% ao passar o mouse */
+}
+
+.profile img {
+    width: 120px; /* Define a largura da imagem como 120 pixels */
+    height: 120px; /* Define a altura da imagem como 120 pixels */
+    border-radius: 50%; /* Torna a imagem circular */
+    object-fit: cover; /* Cobre a área sem distorcer, cortando se necessário */
+    border: 3px solid transparent; /* Adiciona borda transparente de 3 pixels */
+    transition: border-color 0.3s ease; /* Adiciona transição suave para a cor da borda */
+}
+
+.profile:hover img {
+    border-color: var(--profile-border-hover); /* Muda a cor da borda usando variável */
+}
+
+.profile p {
+    margin-top: 10px; /* Adiciona margem superior de 10 pixels */
+    font-size: 1.2rem; /* Define o tamanho da fonte como 1.2 vezes o padrão */
+    color: var(--text-color); /* Define a cor do texto usando variável */
+}
+
+/* ===== RESPONSIVIDADE PARA DISPOSITIVOS ===== */
+
+/* Tablets pequenos e dispositivos com tela média (até 768px) */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem; /* Reduz o tamanho do título */
+    }
+
+    header {
+        margin-bottom: 60px; /* Reduz a margem inferior */
+    }
+
+    .container {
+        gap: 15px; /* Reduz o espaço entre os perfis */
+        padding: 0 15px; /* Adiciona padding horizontal */
+    }
+
+    .profile img {
+        width: 100px; /* Reduz o tamanho da imagem */
+        height: 100px;
+    }
+
+    .profile p {
+        font-size: 1rem; /* Reduz o tamanho do texto */
+    }
+
+    .profile:hover {
+        transform: scale(1.05); /* Reduz o efeito de escala no hover */
+    }
+}
+
+/* Celulares pequenos e médios (até 480px) */
+@media (max-width: 480px) {
+    body {
+        padding: 2px; /* Adiciona padding ao corpo */
+    }
+
+    h1 {
+        font-size: 3.5rem; /* Reduz significativamente o título */
+        margin-bottom: 20px;
+    }
+
+    header {
+        margin-bottom: 20px; /* Reduz ainda mais a margem */
+    }
+
+    main {
+        width: 100%; /* Ocupa a largura total */
+    }
+
+    .container {
+        gap: 10px; /* Reduz o espaço entre perfis */
+        padding: 0 10px;
+        justify-content: center;
+    }
+
+    .profile {
+        flex: 0 1 45%; /* Cada perfil ocupa aproximadamente 45% da largura */
+    }
+
+    .profile img {
+        width: 80px; /* Reduz ainda mais o tamanho */
+        height: 80px;
+    }
+
+    .profile p {
+        font-size: 0.9rem; /* Reduz ainda mais a fonte */
+        margin-top: 8px;
+    }
+
+    .profile:hover {
+        transform: scale(1.02); /* Reduz mais o efeito */
+    }
+}
+
+/* Celulares muito pequenos (até 320px) */
+@media (max-width: 320px) {
+    h1 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+
+    .container {
+        gap: 8px;
+        padding: 0 5px;
+    }
+
+    .profile {
+        flex: 0 1 50%;
+    }
+
+    .profile img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .profile p {
+        font-size: 0.8rem;
+        margin-top: 5px;
+    }
+}
+
+/* Telas grandes (acima de 1200px) - otimização para desktop */
+@media (min-width: 1200px) {
+    h1 {
+        font-size: 3.5rem;
+    }
+
+    .container {
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .profile img {
+        width: 140px;
+        height: 140px;
+    }
+
+    .profile p {
+        font-size: 1.3rem;
+    }
+
+    .profile:hover {
+        transform: scale(1.15);
+    }
+}
